@@ -360,7 +360,7 @@ export function ProductDetailPage() {
                       key={sz}
                       type="button"
                       onClick={() => setSelectedSize(sz)}
-                      className={`min-w-[52px] px-4 py-2 text-xs border transition-all ${
+                      className={`min-w-[52px] min-h-[40px] px-4 py-2 text-xs border transition-all ${
                         selectedSize === sz
                           ? 'bg-maroon text-ivory border-maroon'
                           : 'bg-white border-sand text-charcoal hover:border-gold'
@@ -400,13 +400,14 @@ export function ProductDetailPage() {
                   type="button"
                   onClick={() => toggleWishlist(product.id, product.name)}
                   aria-label="Save to wishlist"
-                  className={`sm:order-3 w-12 h-12 shrink-0 border flex items-center justify-center transition-colors ml-auto sm:ml-0 ${
+                  className={`sm:order-3 flex-1 sm:flex-none sm:w-12 h-12 shrink-0 border flex items-center justify-center gap-2 text-xs uppercase tracking-[0.14em] transition-colors ${
                     wishlisted
                       ? 'bg-maroon border-maroon text-ivory'
                       : 'bg-white border-sand text-obsidian hover:border-maroon'
                   }`}
                 >
-                  <Heart size={18} className={wishlisted ? 'fill-ivory' : ''} />
+                  <Heart size={17} className={wishlisted ? 'fill-ivory' : ''} />
+                  <span className="sm:hidden">{wishlisted ? 'Saved' : 'Save to Wishlist'}</span>
                 </button>
 
                 <button

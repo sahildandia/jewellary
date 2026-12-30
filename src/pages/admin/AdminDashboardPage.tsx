@@ -190,34 +190,54 @@ export function AdminDashboardPage() {
           {orders.length === 0 ? (
             <p className="text-sm text-taupe py-8 text-center">No customer orders placed yet.</p>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm">
-                <thead className="text-left text-[11px] uppercase tracking-wider text-taupe border-b border-sand">
-                  <tr>
-                    <th className="pb-3">Order</th>
-                    <th className="pb-3">Customer</th>
-                    <th className="pb-3">Date</th>
-                    <th className="pb-3">Total</th>
-                    <th className="pb-3">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-sand/60">
-                  {orders.slice(0, 6).map((o) => (
-                    <tr key={o.id}>
-                      <td className="py-3 font-medium">{o.order_number}</td>
-                      <td className="py-3 text-charcoal">{o.customer_name}</td>
-                      <td className="py-3 text-taupe text-xs">{formatDate(o.created_at)}</td>
-                      <td className="py-3 font-semibold">{formatINR(o.total_amount)}</td>
-                      <td className="py-3">
-                        <span className={`px-2 py-0.5 text-[10px] uppercase border ${ORDER_STATUS_STYLES[o.status]}`}>
-                          {ORDER_STATUS_LABELS[o.status]}
-                        </span>
-                      </td>
+            <>
+              {/* Mobile Cards */}
+              <div className="sm:hidden space-y-3">
+                {orders.slice(0, 6).map((o) => (
+                  <div key={o.id} className="border border-sand p-3.5 space-y-2 bg-ivory/40">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-semibold text-sm text-obsidian">{o.order_number}</span>
+                      <span className={`px-2 py-0.5 text-[10px] uppercase border ${ORDER_STATUS_STYLES[o.status]}`}>
+                        {ORDER_STATUS_LABELS[o.status]}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-taupe">
+                      <span>{o.customer_name} • {formatDate(o.created_at)}</span>
+                      <span className="font-semibold text-obsidian text-sm">{formatINR(o.total_amount)}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {/* Desktop Table */}
+              <div className="hidden sm:block overflow-x-auto">
+                <table className="w-full text-sm min-w-[540px]">
+                  <thead className="text-left text-[11px] uppercase tracking-wider text-taupe border-b border-sand">
+                    <tr>
+                      <th className="pb-3 pr-3">Order</th>
+                      <th className="pb-3 pr-3">Customer</th>
+                      <th className="pb-3 pr-3">Date</th>
+                      <th className="pb-3 pr-3">Total</th>
+                      <th className="pb-3">Status</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-sand/60">
+                    {orders.slice(0, 6).map((o) => (
+                      <tr key={o.id}>
+                        <td className="py-3 pr-3 font-medium whitespace-nowrap">{o.order_number}</td>
+                        <td className="py-3 pr-3 text-charcoal">{o.customer_name}</td>
+                        <td className="py-3 pr-3 text-taupe text-xs whitespace-nowrap">{formatDate(o.created_at)}</td>
+                        <td className="py-3 pr-3 font-semibold whitespace-nowrap">{formatINR(o.total_amount)}</td>
+                        <td className="py-3">
+                          <span className={`px-2 py-0.5 text-[10px] uppercase border whitespace-nowrap ${ORDER_STATUS_STYLES[o.status]}`}>
+                            {ORDER_STATUS_LABELS[o.status]}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
 

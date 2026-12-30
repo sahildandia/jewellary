@@ -288,7 +288,52 @@ export function AdminProductsPage() {
         </div>
       </div>
 
-      <div className="bg-white border border-sand overflow-x-auto">
+      {/* Mobile Card List */}
+      <div className="md:hidden space-y-3">
+        {filtered.map((p) => (
+          <div key={p.id} className="bg-white border border-sand p-3.5 flex gap-3">
+            <img
+              src={getPrimaryImage(p)}
+              alt={p.name}
+              className="w-16 h-16 object-cover border border-sand shrink-0"
+            />
+            <div className="flex-1 min-w-0 space-y-1.5">
+              <div className="flex items-start justify-between gap-2">
+                <p className="font-medium text-sm text-obsidian line-clamp-1">{p.name}</p>
+                <span className={`shrink-0 text-[9px] uppercase px-1.5 py-0.5 border ${p.is_active ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200'}`}>
+                  {p.is_active ? 'Active' : 'Hidden'}
+                </span>
+              </div>
+              <p className="text-[11px] text-taupe">{p.sku} • Stock: <strong className="text-charcoal">{getStockQuantity(p)}</strong></p>
+              <div className="flex items-center justify-between pt-1">
+                <span className="font-semibold text-sm text-obsidian">
+                  {formatINR(p.discount_price || p.base_price)}
+                </span>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => openEdit(p)}
+                    className="p-2 border border-sand hover:border-gold text-obsidian"
+                    aria-label="Edit"
+                  >
+                    <Pencil size={13} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(p)}
+                    className="p-2 border border-sand hover:border-rose-400 text-rose-700"
+                    aria-label="Delete"
+                  >
+                    <Trash2 size={13} />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="hidden md:block bg-white border border-sand overflow-x-auto">
         <table className="w-full text-sm min-w-[780px]">
           <thead className="bg-beige/70 text-left text-[11px] uppercase tracking-wider text-charcoal border-b border-sand">
             <tr>

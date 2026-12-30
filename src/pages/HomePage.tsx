@@ -169,14 +169,14 @@ export function HomePage() {
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
               <Link
                 to={currentHero?.cta_link || '/shop'}
-                className="bg-gold hover:bg-gold-light text-obsidian px-6 sm:px-8 py-3.5 sm:py-4 text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2.5 transition-all duration-300 shadow-lg"
+                className="h-12 bg-gold hover:bg-gold-light text-obsidian px-6 sm:px-8 text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2.5 transition-all duration-300 shadow-lg"
               >
                 <span>{currentHero?.cta_text || 'Shop Now'}</span>
                 <ArrowRight size={14} />
               </Link>
               <Link
                 to={currentHero?.secondary_cta_link || '/collections'}
-                className="border border-ivory/60 hover:border-gold hover:text-gold-light text-ivory px-6 sm:px-8 py-3.5 sm:py-4 text-xs font-medium uppercase tracking-[0.2em] text-center backdrop-blur-xs transition-all duration-300"
+                className="h-12 border border-ivory/60 hover:border-gold hover:text-gold-light text-ivory px-6 sm:px-8 text-xs font-medium uppercase tracking-[0.2em] inline-flex items-center justify-center backdrop-blur-xs transition-all duration-300"
               >
                 {currentHero?.secondary_cta_text || 'Explore Collection'}
               </Link>
@@ -336,7 +336,7 @@ export function HomePage() {
                 loading="lazy"
                 className="w-full h-full object-cover opacity-85 transition-transform duration-1000 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/92 via-obsidian/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/65 to-obsidian/15" />
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-9">
                 <p className="text-[9.5px] sm:text-[10px] uppercase tracking-[0.22em] text-gold-light mb-1.5">
                   {col.tagline}
@@ -376,10 +376,10 @@ export function HomePage() {
               <p className="text-sm sm:text-base text-ivory/80 leading-relaxed mb-7">
                 {festiveBanner.subtitle}
               </p>
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 <Link
                   to={festiveBanner.cta_link || '/shop?category=bridal-jewellery'}
-                  className="bg-gold hover:bg-gold-light text-obsidian px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
+                  className="h-12 bg-gold hover:bg-gold-light text-obsidian px-7 sm:px-8 text-xs font-semibold uppercase tracking-[0.2em] inline-flex items-center justify-center transition-colors"
                 >
                   {festiveBanner.cta_text || 'Shop Bridal Edit'}
                 </Link>
@@ -387,7 +387,7 @@ export function HomePage() {
                   <button
                     type="button"
                     onClick={() => handleCopyCoupon(festiveBanner.coupon_code!)}
-                    className="border border-gold/70 hover:bg-gold/15 text-gold-light px-6 py-3.5 text-xs uppercase tracking-[0.2em] inline-flex items-center gap-2 transition-colors"
+                    className="h-12 border border-gold/70 hover:bg-gold/15 text-gold-light px-6 text-xs uppercase tracking-[0.2em] inline-flex items-center justify-center gap-2 transition-colors"
                   >
                     <span>Code: {festiveBanner.coupon_code}</span>
                     {copiedCode === festiveBanner.coupon_code ? <Check size={14} /> : <Copy size={14} />}

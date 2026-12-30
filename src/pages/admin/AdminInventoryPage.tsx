@@ -77,7 +77,58 @@ export function AdminInventoryPage() {
         </label>
       </div>
 
-      <div className="bg-white border border-sand overflow-x-auto">
+      {/* Mobile Card List */}
+      <div className="md:hidden space-y-3">
+        {filtered.map((p) => {
+          const qty = getStockQuantity(p);
+          const threshold = p.inventory?.low_stock_threshold ?? 3;
+          const isOut = qty === 0;
+          const isLow = qty > 0 && qty <= threshold;
+          return (
+            <div key={p.id} className="bg-white border border-sand p-3.5 flex items-center gap-3">
+              <img src={getPrimaryImage(p)} alt="" className="w-14 h-14 object-cover border border-sand shrink-0" />
+              <div className="flex-1 min-w-0 space-y-1.5">
+                <p className="font-medium text-sm text-obsidian truncate">{p.name}</p>
+                <div className="flex items-center justify-between gap-2">
+                  <div>
+                    <p className="text-[11px] text-taupe">{p.sku}</p>
+                    {isOut ? (
+                      <span className="text-[10px] text-rose-700 font-semibold">Out of Stock</span>
+                    ) : isLow ? (
+                      <span className="text-[10px] text-amber-800 font-semibold inline-flex items-center gap-1">
+                        <AlertTriangle size={11} /> Low Stock
+                      </span>
+                    ) : (
+                      <span className="text-[10px] text-emerald-700 font-semibold inline-flex items-center gap-1">
+                        <Check size={11} /> Healthy
+                      </span>
+                    )}
+                  </div>
+                  <div className="inline-flex items-center border border-sand shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => updateStock(p.id, qty - 1)}
+                      className="w-9 h-9 flex items-center justify-center hover:bg-beige"
+                    >
+                      <Minus size={13} />
+                    </button>
+                    <span className="w-10 text-center text-sm font-semibold">{qty}</span>
+                    <button
+                      type="button"
+                      onClick={() => updateStock(p.id, qty + 1)}
+                      className="w-9 h-9 flex items-center justify-center hover:bg-beige"
+                    >
+                      <Plus size={13} />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="hidden md:block bg-white border border-sand overflow-x-auto">
         <table className="w-full text-sm min-w-[700px]">
           <thead className="bg-beige/70 text-left text-[11px] uppercase tracking-wider border-b border-sand">
             <tr>

@@ -134,8 +134,8 @@ export function Layout() {
         <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
           <Sparkles size={12} className="text-gold shrink-0 hidden sm:inline" />
           <span className="hidden sm:inline truncate">{settings.announcement_text}</span>
-          <span className="sm:hidden leading-tight">
-            BIS 916 Gold • Free Insured Delivery ₹{(settings.free_shipping_threshold / 1000).toFixed(0)}k+ • Code ROYAL10
+          <span className="sm:hidden leading-tight whitespace-nowrap text-[9.5px]">
+            BIS 916 Gold • Free Delivery ₹{(settings.free_shipping_threshold / 1000).toFixed(0)}k+ • ROYAL10
           </span>
           <Sparkles size={12} className="text-gold shrink-0 hidden sm:inline" />
         </div>

@@ -123,7 +123,49 @@ export function AdminOrdersPage() {
         </div>
       </div>
 
-      <div className="bg-white border border-sand overflow-x-auto">
+      {/* Mobile Card List */}
+      <div className="md:hidden space-y-3">
+        {filtered.length === 0 ? (
+          <div className="bg-white border border-sand p-8 text-center text-sm text-taupe">
+            No orders found for this filter.
+          </div>
+        ) : (
+          filtered.map((o) => (
+            <div key={o.id} className="bg-white border border-sand p-4 space-y-3">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <p className="font-semibold text-obsidian">{o.order_number}</p>
+                  <p className="text-xs text-charcoal">{o.customer_name} • {o.customer_phone}</p>
+                  <p className="text-[11px] text-taupe mt-0.5">
+                    {formatDate(o.created_at)} • {o.payment_method.toUpperCase()} ({o.payment_status})
+                  </p>
+                </div>
+                <p className="font-semibold text-obsidian shrink-0">{formatINR(o.total_amount)}</p>
+              </div>
+              <div className="flex items-center justify-between gap-2 pt-2 border-t border-sand/60">
+                <select
+                  value={o.status}
+                  onChange={(e) => handleQuickStatus(o.id, e.target.value as OrderStatus)}
+                  className={`flex-1 text-[11px] uppercase px-2.5 py-2 border font-medium ${ORDER_STATUS_STYLES[o.status]}`}
+                >
+                  {STATUSES.map((st) => (
+                    <option key={st} value={st}>{ORDER_STATUS_LABELS[st]}</option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => openOrder(o)}
+                  className="inline-flex items-center gap-1 border border-sand hover:border-gold px-3.5 py-2 text-xs shrink-0"
+                >
+                  <Eye size={13} /> View
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+
+      <div className="hidden md:block bg-white border border-sand overflow-x-auto">
         <table className="w-full text-sm min-w-[820px]">
           <thead className="bg-beige/70 text-left text-[11px] uppercase tracking-wider border-b border-sand">
             <tr>

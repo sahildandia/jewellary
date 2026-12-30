@@ -185,9 +185,9 @@ export function AccountPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Sidebar / Mobile Tab Bar */}
+          {/* Sidebar / Mobile 2x2 Tab Grid */}
           <aside className="lg:col-span-3">
-            <nav className="bg-white border border-sand flex overflow-x-auto no-scrollbar lg:flex-col divide-x lg:divide-x-0 lg:divide-y divide-sand/60">
+            <nav className="bg-white border border-sand grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-col gap-[1px] bg-sand/70 lg:bg-white lg:gap-0 lg:divide-y lg:divide-sand/60">
               {[
                 { id: 'profile' as Tab, label: 'Profile', icon: User },
                 { id: 'orders' as Tab, label: `Orders (${orders.length})`, icon: Package },
@@ -198,13 +198,14 @@ export function AccountPage() {
                   key={id}
                   type="button"
                   onClick={() => changeTab(id)}
-                  className={`flex items-center gap-2 lg:gap-3 px-4 lg:px-5 py-3.5 lg:py-4 text-[11px] lg:text-xs uppercase tracking-[0.14em] lg:tracking-[0.16em] text-left whitespace-nowrap shrink-0 transition-colors ${
+                  className={`flex items-center justify-center lg:justify-start gap-2 lg:gap-3 px-3 lg:px-5 py-3.5 lg:py-4 text-[11px] lg:text-xs uppercase tracking-[0.1em] lg:tracking-[0.16em] text-left transition-colors ${
                     tab === id
                       ? 'bg-obsidian text-gold-light font-semibold'
-                      : 'text-charcoal hover:bg-beige/60'
+                      : 'bg-white text-charcoal hover:bg-beige/60'
                   }`}
                 >
-                  <Icon size={14} /> {label}
+                  <Icon size={14} className="shrink-0" />
+                  <span className="truncate">{label}</span>
                 </button>
               ))}
             </nav>

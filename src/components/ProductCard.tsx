@@ -84,7 +84,7 @@ export function ProductCard({ product, showQuickAdd = true }: ProductCardProps) 
             toggleWishlist(product.id, product.name);
           }}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-          className={`absolute top-2 right-2 sm:top-3 sm:right-3 w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-all duration-300 ${
+          className={`absolute top-2 right-2 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center backdrop-blur-md transition-all duration-300 ${
             wishlisted
               ? 'bg-maroon text-ivory shadow-md'
               : 'bg-ivory/85 text-obsidian hover:bg-obsidian hover:text-gold-light'
@@ -156,7 +156,7 @@ export function ProductCard({ product, showQuickAdd = true }: ProductCardProps) 
             type="button"
             disabled={stock <= 0}
             onClick={() => addToCart(product, 1, product.default_purity, product.sizes?.[0])}
-            className="sm:hidden mt-2.5 w-full bg-obsidian hover:bg-maroon text-ivory text-[9.5px] uppercase tracking-[0.14em] py-2 px-2 flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
+            className="sm:hidden mt-2.5 w-full min-h-[38px] bg-obsidian hover:bg-maroon text-ivory text-[10px] uppercase tracking-[0.14em] py-2.5 px-2 flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50"
           >
             <ShoppingBag size={11} />
             <span>{stock <= 0 ? 'Sold Out' : 'Add to Bag'}</span>
